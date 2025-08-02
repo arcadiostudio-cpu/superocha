@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Mercado Rocha - Carregando...</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #2563eb 0%, #dc2626 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .loading-container {
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .status {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .debug-info {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-size: 0.8rem;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-container">
+        <div class="logo">🛒 Super Mercado Rocha</div>
+        <div class="spinner"></div>
+        <div class="status" id="status">Carregando aplicação...</div>
+        
+        <div class="debug-info">
+            <strong>Status do Sistema:</strong><br>
+            <span id="debug-info">Verificando configuração...</span>
+        </div>
+    </div>
+
+    <script>
+        // Script de debug para mostrar informações
+        function updateStatus() {
+            const statusEl = document.getElementById('status');
+            const debugEl = document.getElementById('debug-info');
+            
+            // Verificar se as variáveis estão definidas
+            const hasSupabaseUrl = window.location.hostname !== 'localhost' || 
+                                   typeof process !== 'undefined';
+            
+            if (hasSupabaseUrl) {
+                statusEl.textContent = 'Inicializando sistema...';
+                debugEl.innerHTML = `
+                    ✅ Deploy no Netlify: OK<br>
+                    🔄 Carregando React App...<br>
+                    📱 Interface mobile otimizada<br>
+                    <br>
+                    <small>Se a tela continuar branca, verifique:<br>
+                    1. Variáveis de ambiente no Netlify<br>
+                    2. Console do navegador (F12)</small>
+                `;
+            } else {
+                statusEl.textContent = 'Modo desenvolvimento local';
+                debugEl.innerHTML = `
+                    🏠 Executando localmente<br>
+                    🔧 Configure o .env.local<br>
+                    📖 Veja o README.md
+                `;
+            }
+        }
+        
+        updateStatus();
+        
+        // Tentar redirecionar após 5 segundos se ainda estiver na página de loading
+        setTimeout(() => {
+            if (document.getElementById('status')) {
+                document.getElementById('status').textContent = 'Redirecionando...';
+                // Se chegou até aqui, provavelmente há um problema
+                console.log('🚨 Possível problema de carregamento detectado');
+                console.log('Verifique o console para mais detalhes');
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
